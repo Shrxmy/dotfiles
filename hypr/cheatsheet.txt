@@ -60,10 +60,10 @@ nmcli device wifi connect "Name" --ask     join Wi-Fi (works in Hyprland + Plasm
 pkill waybar; waybar & disown              restart the bar
 hyprctl reload                             reload Hyprland config
 Hyprland --verify-config                   check the config for errors
-── CONFIG FILES (~/Documents/dotfiles) ───────────────────────────────────────
+── CONFIG FILES (~/Documents/Configs/dotfiles) ───────────────────────────────
 hypr/hyprland.lua          keybinds, autostart, window rules
 hypr/hypridle.conf         idle timers
-── LOOKS (~/Documents/u-da-real-ricing) ──────────────────────────────────────
+── LOOKS (~/Documents/Configs/u-da-real-ricing) ──────────────────────────────
 hypr/look.lua              borders, blur, animations, glass
 hypr/hyprlock.conf         lock screen
 waybar/config.jsonc        bar modules     · waybar/style.css  bar colors
