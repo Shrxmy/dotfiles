@@ -156,6 +156,7 @@ main() {
     link_file "$DOTFILES_DIR/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
     link_file "$DOTFILES_DIR/hypr/powerwatch.sh" "$HOME/.config/hypr/powerwatch.sh"
     link_file "$DOTFILES_DIR/hypr/cheatsheet.txt" "$HOME/.config/hypr/cheatsheet.txt"
+    link_file "$DOTFILES_DIR/hypr/capsfix.xkb" "$HOME/.config/hypr/capsfix.xkb"
   fi
 
   # htop

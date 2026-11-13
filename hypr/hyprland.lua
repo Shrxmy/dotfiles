@@ -90,6 +90,7 @@ hl.config({
 hl.config({
     input = {
         kb_layout = "us",
+        kb_file = "capsfix.xkb", -- caps lock turns off on press, like Windows
         follow_mouse = 1,
         sensitivity = 0,
         touchpad = {

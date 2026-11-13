@@ -1,0 +1,16 @@
+// US keymap where Caps Lock turns off on press (like Windows), not on release.
+// Loaded via input:kb_file: Hyprland has cap_sys_nice, so libxkbcommon ignores ~/.config/xkb.
+// unlockOnPress needs libxkbcommon >= 1.8 and keymap format v2 (Hyprland 0.55 uses v2).
+xkb_keymap {
+    xkb_keycodes { include "evdev+aliases(qwerty)" };
+    xkb_types    { include "complete" };
+    xkb_compat   { include "complete" };
+    xkb_symbols  {
+        include "pc+us+inet(evdev)"
+        key <CAPS> {
+            repeat = no,
+            symbols[Group1] = [ Caps_Lock ],
+            actions[Group1] = [ LockMods(modifiers = Lock, unlockOnPress = true) ]
+        };
+    };
+};
