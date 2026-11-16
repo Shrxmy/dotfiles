@@ -1,0 +1,9 @@
+# Realtek RTL8111/8168 Ethernet: even with ASPM on (70-r8169-aspm.rules) its driver keeps the CPU package out of
+# deep idle. Measured on battery: 11 W with r8169 loaded, 8 W unloaded. So unload it on battery, load it back on AC.
+# Ethernet on battery: sudo modprobe r8169 (unplugging the charger again unloads it).
+# Install: sudo install -m 644 udev/80-r8169-battery.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+# systemd-run --no-block: never load/unload a module from inside a udev worker (it waits on its own events).
+SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ACTION=="add|change", ATTR{online}=="0", RUN+="/usr/bin/systemd-run --no-block --collect /usr/sbin/modprobe -r r8169"
+SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ACTION=="add|change", ATTR{online}=="1", RUN+="/usr/bin/systemd-run --no-block --collect /usr/sbin/modprobe r8169"
+# Booting on battery: the NIC's add event loads r8169 (80-drivers.rules) after the charger's add event ran, so check again.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10ec", ATTR{device}=="0x8168", RUN+="/bin/sh -c 'grep -qx 0 /sys/class/power_supply/ACAD/online && /usr/bin/systemd-run --no-block --collect /usr/sbin/modprobe -r r8169; true'"

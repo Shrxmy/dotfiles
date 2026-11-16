@@ -23,11 +23,12 @@ packages i actually use are in `packages/apt-curated.txt`, so run `./scripts/ins
 
 ## battery (lenovo loq)
 
-`tlp/50-battery.conf` turns off turbo on battery, starts bluetooth off and keeps the battery at ~60% while plugged in (`sudo tlp fullcharge` for a one-off 100%). it's system-wide, so it's installed by hand:
+`tlp/50-battery.conf` turns off turbo and caps the cpu at 40% on battery, starts bluetooth off and keeps the battery at ~60% while plugged in (`sudo tlp fullcharge` for a one-off 100%). the udev rules let the realtek ethernet sleep, and unload its driver on battery (it alone kept the cpu out of deep idle: 11 W → 8 W; for ethernet on battery, `sudo modprobe r8169`). it's all system-wide, so it's installed by hand:
 
 ```bash
 sudo install -m 644 tlp/50-battery.conf /etc/tlp.d/ && sudo tlp start
-sudo systemctl disable --now nvidia-persistenced   # it holds the gpu open (see below)
+sudo install -m 644 udev/70-r8169-aspm.rules udev/80-r8169-battery.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+sudo systemctl mask --now nvidia-persistenced nvidia-powerd   # they hold the gpu open (see below); udev starts them, so disable isn't enough
 sudo install -m 644 modprobe/no-nvidia-display.conf /etc/modprobe.d/   # then reboot
 ```
 
