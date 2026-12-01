@@ -28,3 +28,7 @@ if [ -z "${AQ_DRM_DEVICES:-}" ] && [ -e /dev/dri/by-path/pci-0000:00:02.0-card ]
   fi
   unset _s _external
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/solyviemiyu/.local/bin:$PATH"

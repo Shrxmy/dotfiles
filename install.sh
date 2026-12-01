@@ -157,6 +157,9 @@ main() {
     link_file "$DOTFILES_DIR/hypr/powerwatch.sh" "$HOME/.config/hypr/powerwatch.sh"
     link_file "$DOTFILES_DIR/hypr/cheatsheet.txt" "$HOME/.config/hypr/cheatsheet.txt"
     link_file "$DOTFILES_DIR/hypr/capsfix.xkb" "$HOME/.config/hypr/capsfix.xkb"
+
+    # WirePlumber (preserve route volumes; override 40% fallback sink volume)
+    link_file "$DOTFILES_DIR/wireplumber/50-default-volume.conf" "$HOME/.config/wireplumber/wireplumber.conf.d/50-default-volume.conf"
   fi
 
   # htop

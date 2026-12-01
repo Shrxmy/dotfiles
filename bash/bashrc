@@ -107,3 +107,7 @@ elif [ "$(uname -s)" = "Darwin" ]; then # this is macOS hahaha funny name
 fi
 
 unset DOTFILES_DIR
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/solyviemiyu/.local/bin:$PATH"

@@ -29,6 +29,7 @@ packages i actually use are in `packages/apt-curated.txt`, so run `./scripts/ins
 sudo install -m 644 tlp/50-battery.conf /etc/tlp.d/ && sudo tlp start
 sudo install -m 644 udev/70-r8169-aspm.rules udev/80-r8169-battery.rules /etc/udev/rules.d/ && sudo udevadm control --reload
 sudo systemctl mask --now nvidia-persistenced nvidia-powerd   # they hold the gpu open (see below); udev starts them, so disable isn't enough
+sudo install -Dm 644 systemd/logind-lid.conf /etc/systemd/logind.conf.d/lid.conf && sudo systemctl kill -s HUP systemd-logind   # lid locks instead of sleeping while plugged in
 sudo install -m 644 modprobe/no-nvidia-display.conf /etc/modprobe.d/   # then reboot
 ```
 
